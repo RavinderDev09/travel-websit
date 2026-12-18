@@ -3,6 +3,7 @@ import { animateGuide } from './motion.js'
 
 const sights = [
   {
+    "objectPosition": "center 72%",
     "src": "images/city-palace.jpg",
     "width": "960",
     "height": "1280",
@@ -12,6 +13,7 @@ const sights = [
     "time": "Day one, morning"
   },
   {
+    "objectPosition": "center 40%",
     "src": "images/lake-pichola.jpg",
     "width": "1200",
     "height": "1600",
@@ -21,6 +23,7 @@ const sights = [
     "time": "Day one, late afternoon"
   },
   {
+    "objectPosition": "center 50%",
     "src": "images/sajjangarh.jpg",
     "width": "960",
     "height": "640",
@@ -35,9 +38,9 @@ function Highlight({ sight, number }) {
   return (
     <article className="grid">
       <img className="span-6" src={sight.src} width={sight.width} height={sight.height}
-           alt={sight.alt} loading="lazy" />
+           alt={sight.alt} loading="lazy" style={{ objectPosition: sight.objectPosition }} />
       <div className="span-5">
-        <span aria-hidden="true">0{number}</span>
+        <span aria-hidden="true">{String(number).padStart(2, '0')}</span>
         <h3>{sight.title}</h3>
         <p>{sight.description}</p>
         <p className="timing"><strong>Good for</strong> · {sight.time}</p>
@@ -87,6 +90,11 @@ function Highlights() {
   return (
     <section id="highlights" aria-labelledby="highlights-title">
         <h2 id="highlights-title">Three highlights</h2>
+        <div className="itinerary">
+          <strong>At a glance</strong>
+          <span>Day 1 &middot; City Palace and Lake Pichola</span>
+          <span>Day 2 &middot; Sunset at Sajjangarh</span>
+        </div>
         {sights.map((sight, index) => (
           <Highlight key={sight.src} sight={sight} number={index + 1} />
         ))}
@@ -114,18 +122,18 @@ function Footer() {
         <p>Udaipur, Rajasthan, India</p>
       </div>
       <nav aria-label="More information">
-      <a href="https://www.tourism.rajasthan.gov.in/monsoon-palace.html">Official Rajasthan Tourism</a>
+      <a href="https://www.tourism.rajasthan.gov.in/monsoon-palace.html" target="_blank" rel="noopener noreferrer">Official Rajasthan Tourism</a>
       <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
       </nav>
       <h2>Photo credits</h2>
       <ul>
-        <li><a href="https://commons.wikimedia.org/wiki/File:City_Palace_Udaipur_View_from_Lake.jpg">City Palace from the lake</a> by Praroop Bhatt</li>
-        <li><a href="https://commons.wikimedia.org/wiki/File:City_Palace_Courtyards.jpg">City Palace courtyard</a> by Bhumisarkar3402</li>
-        <li><a href="https://commons.wikimedia.org/wiki/File:Boat_ride_on_Lake_Pichola,_Udaipur.jpg">Lake Pichola boat ride</a> by Puru.singh96</li>
-        <li><a href="https://commons.wikimedia.org/wiki/File:Sajjangarh_Monsoon_Palace_at_dusk,_Udaipur,_Rajasthan,_India.jpg">Sajjangarh at dusk</a> by UnpetitproleX</li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:City_Palace_Udaipur_View_from_Lake.jpg" target="_blank" rel="noopener noreferrer">City Palace from the lake</a> by Praroop Bhatt</li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:City_Palace_Courtyards.jpg" target="_blank" rel="noopener noreferrer">City Palace courtyard</a> by Bhumisarkar3402</li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Boat_ride_on_Lake_Pichola,_Udaipur.jpg" target="_blank" rel="noopener noreferrer">Lake Pichola boat ride</a> by Puru.singh96</li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Sajjangarh_Monsoon_Palace_at_dusk,_Udaipur,_Rajasthan,_India.jpg" target="_blank" rel="noopener noreferrer">Sajjangarh at dusk</a> by UnpetitproleX</li>
       </ul>
       <p>All photographs via Wikimedia Commons, optimised for the web and shared under{" "}
-        <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a>.</p>
+        <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>.</p>
     </footer>
   )
 }
@@ -134,8 +142,9 @@ export default function App() {
   useLayoutEffect(animateGuide, [])
   return (
     <>
+      <a className="skip-link" href="#main-content">Skip to main content</a>
       <Header />
-      <main className="container">
+      <main id="main-content" tabIndex={-1} className="container">
         <Hero />
         <Intro />
         <Highlights />
